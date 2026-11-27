@@ -38,10 +38,10 @@ const App = () => {
         <tbody>
         {errorMsg ? errorMsg : ecv.map((item) => (
           <tr key={item.id}>
-            <td>Имя: {item.name}</td>
-            <td>Цена: {item.price}</td>
-            <td>Кол-во: {item.count}</td>
-            <td>Сумма: {item.price * item.count}</td>
+            <td>{item.name}</td>
+            <td>{item.price}</td>
+            <td>{item.count}</td>
+            <td>{item.price * item.count}</td>
           </tr>
         ))}
         </tbody>

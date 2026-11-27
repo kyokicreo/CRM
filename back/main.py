@@ -1,14 +1,16 @@
 import uvicorn
 from fastapi import FastAPI, HTTPException
-from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
+from sqlmodel import SQLModel, Session, Field, select, create_engine
 
 
-class Pump(BaseModel):
+class PumpBase(SQLModel):
     name: str
     count: int
     price: int
 
+class Pump(PumpBase, table=True):
+    id: int | None = Field(default=None, primary_key=True)
 
 app = FastAPI()
 
@@ -20,10 +22,10 @@ app.add_middleware(
 )
 
 
-ecv = [
-    {"id": 1, "name": "6-100", "count": 15, "price": 85000}
-]
+ecv = []
 
+engine = create_engine("sqlite:///ecv.db")
+SQLModel.metadata.create_all(engine)
 
 # @app.get("/ecv/{id}")
 # async def ecv_item(id: int):
@@ -35,19 +37,17 @@ ecv = [
 
 @app.get("/ecv")
 async def ecv_items():
-    return ecv
+    with Session(engine) as session:
+        pumps = session.exec(select(Pump)).all()
+        return pumps
 
 @app.post("/ecv")
-async def ecv_item_post(pump: Pump):
-    new_id = ecv[-1]["id"] + 1 if ecv else 1
+async def ecv_item_post(data: PumpBase):
+    pump = Pump.model_validate(data)
+    with Session(engine) as session:
+        session.add(pump)
+        session.commit()
+        session.refresh(pump)
+        return {"message": "ok"}
 
-    ecv.append({
-        "id": new_id,
-        "name": pump.name,
-        "count": pump.count,
-        "price": pump.price
-    })
-    return {"message": "ok"}
 
-if __name__ == "__main__":
-    uvicorn.run("main:app", reload=True)

@@ -36,7 +36,7 @@ const AddEcv = () => {
             <input type="text" value={name} placeholder='Имя' onChange={(e) => setName(e.target.value)} />
             <input type="number" value={price} placeholder='Цена' onChange={(e) => setPrice(e.target.value)} />
             <input type="number" value={count} placeholder='Количество' onChange={(e) => setCount(e.target.value)} />
-            <button onClick={sendEcvInfo}>Зарегестрировать</button>
+            <button onClick={sendEcvInfo}>Добавить</button>
             {alarm === true && <p style={{ color: 'green' }}>Данные успешно отправлены!</p>}
             {alarm === false && <p style={{ color: 'red' }}>Ошибка при отправке данных. Попробуйте позже.</p>}
             {alarm === 'empty' && <p style={{ color: 'red' }}>Пожалуйста, заполните все поля.</p>}
