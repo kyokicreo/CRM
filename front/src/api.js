@@ -14,4 +14,36 @@ const postEcv = async (data) => {
     return response.data;
 }
 
-export { getEcv, postEcv };
+const login = async (data, setText, colorText) => {
+    try {
+        const response = await api.post('/password', data);
+        localStorage.setItem('password', data.password);
+        setText('Успешный вход');
+        colorText('green');
+        return response.data;
+    } catch (error) {
+        const status = error.response ? error.response.status : null;
+        colorText('red');
+        if (status === 401) {
+            setText('Неверный пароль');
+        } else {
+            setText('Ошибка при отправке данных. Попробуйте позже.');
+
+        }
+    }
+}
+
+const checkLogin = async () => {
+    const password = localStorage.getItem('password');
+    if (!password) {
+        return false;
+    }
+    try {
+        const response = await api.post('/password', { password });
+        return response.status === 200;
+    } catch (error) {
+        return false;
+    }
+}
+
+export { getEcv, postEcv, login, checkLogin };

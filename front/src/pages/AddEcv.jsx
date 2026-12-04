@@ -1,5 +1,5 @@
-import React, { useState } from 'react'
-import { postEcv } from '../api'
+import React, { useEffect, useState } from 'react'
+import { checkLogin, postEcv } from '../api'
 import { Link } from 'react-router-dom'
 
 const AddEcv = () => {
@@ -8,6 +8,15 @@ const AddEcv = () => {
     const [count, setCount] = useState('')
     const [alarm, setAlarm] = useState(null)
 
+
+    useEffect(() => {
+        const init = async () => {
+            if (!(await checkLogin())) {
+                window.location.href = '/login';
+            }
+        }
+        init();
+    }, [])
     const sendEcvInfo = async () => {
         if (!name.trim() || !price || !count) {
             setAlarm('empty');
