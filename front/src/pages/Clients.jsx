@@ -27,6 +27,7 @@ const Clients = () => {
     <div>
         <div className="logoTable">
             <Link to="/">Назад</Link>
+            <Link to="/add-client">Добавить клиента</Link>
         </div>
             <table>
                 <caption>Клиенты</caption>
