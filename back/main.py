@@ -15,6 +15,20 @@ PASSWORD = os.getenv("PASSWORD")
 # hashed_password = bcrypt.hashpw(PASSWORD, salt)
 # print(hashed_password)
 
+class ClientsBase(SQLModel):
+    name: str
+    surname: str
+    company: str
+    phone: str
+    INN: str
+    KPP: str
+    address: str
+    bankDetail: str
+    bank: str
+
+
+class Clients(ClientsBase, table=True):
+    id: int | None = Field(default=None, primary_key=True)
 
 class PumpBase(SQLModel):
     name: str
@@ -38,10 +52,11 @@ app.add_middleware(
 )
 
 
-ecv = []
 
-engine = create_engine("sqlite:///ecv.db")
-SQLModel.metadata.create_all(engine)
+engine1 = create_engine("sqlite:///ecv.db")
+engine2 = create_engine("sqlite:///clients.db")
+SQLModel.metadata.create_all(engine1)
+SQLModel.metadata.create_all(engine2)
 
 # @app.get("/ecv/{id}")
 # async def ecv_item(id: int):
@@ -51,11 +66,36 @@ SQLModel.metadata.create_all(engine)
 #
 #     raise HTTPException(status_code=404, detail="Not found")
 
+@app.get("/clients")
+async def get_clients():
+    with Session(engine2) as session:
+        clients = session.exec(select(Clients)).all()
+        return clients
+
+@app.post("/clients")
+async def client_post(data: ClientsBase):
+    client = Clients.model_validate(data)
+    with Session(engine2) as session:
+        session.add(client)
+        session.commit()
+        session.refresh(client)
+        return {"message": "ok"}
+
+
 @app.get("/ecv")
 async def ecv_items():
-    with Session(engine) as session:
+    with Session(engine1) as session:
         pumps = session.exec(select(Pump)).all()
         return pumps
+
+@app.post("/ecv")
+async def ecv_item_post(data: PumpBase):
+    pump = Pump.model_validate(data)
+    with Session(engine1) as session:
+        session.add(pump)
+        session.commit()
+        session.refresh(pump)
+        return {"message": "ok"}
 
 @app.post("/password")
 async def password(data: login):
@@ -64,17 +104,5 @@ async def password(data: login):
         raise HTTPException(status_code=401, detail="Пароль неправильный")
     return {"message": "ok"}
 
-
-
-
-
-@app.post("/ecv")
-async def ecv_item_post(data: PumpBase):
-    pump = Pump.model_validate(data)
-    with Session(engine) as session:
-        session.add(pump)
-        session.commit()
-        session.refresh(pump)
-        return {"message": "ok"}
 
 

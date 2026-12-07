@@ -31,6 +31,13 @@ const App = () => {
     <div>
       <div className='logoTable'>
         <Link to="/add">Добавить насос</Link>
+        <Link to="/clients">Клиенты</Link>
+        <button onClick={() => {
+          localStorage.removeItem('password');
+          window.location.href = '/login';
+        }}>
+          Выйти
+        </button>
         <img src={logo} alt="" className='logo' />
       </div>
       <div>

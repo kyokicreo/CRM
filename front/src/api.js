@@ -14,6 +14,16 @@ const postEcv = async (data) => {
     return response.data;
 }
 
+const getClients = async () => {
+    const response = await api.get('/clients');
+    return response.data;
+}
+
+const postClients = async (data) => {
+    const response = await api.post('/clients', data);
+    return response.data;
+}
+
 const login = async (data, setText, colorText) => {
     try {
         const response = await api.post('/password', data);
@@ -46,4 +56,4 @@ const checkLogin = async () => {
     }
 }
 
-export { getEcv, postEcv, login, checkLogin };
+export { getEcv, postEcv, login, checkLogin, getClients, postClients };
