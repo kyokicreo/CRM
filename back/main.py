@@ -81,6 +81,35 @@ async def client_post(data: ClientsBase):
         session.refresh(client)
         return {"message": "ok"}
 
+@app.put("/clients/{client_id}")
+async def client_put(client_id: int, data: ClientsBase):
+    with Session(engine2) as session:
+        client = session.get(Clients, client_id)
+        if client is None:
+            raise HTTPException(status_code=404, detail="Клиент не найден")
+        client.name = data.name
+        client.surname = data.surname
+        client.company = data.company
+        client.phone = data.phone
+        client.INN = data.INN
+        client.KPP = data.KPP
+        client.address = data.address
+        client.bankDetail = data.bankDetail
+        client.bank = data.bank
+        session.add(client)
+        session.commit()
+        session.refresh(client)
+        return client
+
+@app.delete("/clients/{client_id}")
+async def client_delete(client_id: int):
+    with Session(engine2) as session:
+        client = session.get(Clients, client_id)
+        if client is None:
+            raise HTTPException(status_code=404, detail="Клиент не найден")
+        session.delete(client)
+        session.commit()
+        return {"message": "ok"}
 
 @app.get("/ecv")
 async def ecv_items():
@@ -97,12 +126,34 @@ async def ecv_item_post(data: PumpBase):
         session.refresh(pump)
         return {"message": "ok"}
 
+@app.put("/ecv/{pump_id}")
+async def ecv_item_put(pump_id: int, data: PumpBase):
+    with Session(engine1) as session:
+        pump = session.get(Pump, pump_id)
+        if pump is None:
+            raise HTTPException(status_code=404, detail="Насос не найден")
+        pump.name = data.name
+        pump.price = data.price
+        pump.count = data.count
+        session.add(pump)
+        session.commit()
+        session.refresh(pump)
+        return pump
+
+@app.delete("/ecv/{pump_id}")
+async def ecv_delete(pump_id: int):
+    with Session(engine1) as session:
+        pump = session.get(Pump, pump_id)
+        if pump is None:
+            raise HTTPException(status_code=404, detail="Насос не найден")
+        session.delete(pump)
+        session.commit()
+        return {"message": "ok"}
+
 @app.post("/password")
 async def password(data: login):
     pw = data.password.encode("utf-8")
     if len(pw) > 70 or not bcrypt.checkpw(pw, PASSWORD.encode("utf-8")):
         raise HTTPException(status_code=401, detail="Пароль неправильный")
     return {"message": "ok"}
-
-
 

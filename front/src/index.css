@@ -17,10 +17,18 @@ table {
 
 th, td {
     border: 1px solid black;
+
+    vertical-align: middle; 
 }
 
 td {
     text-decoration: underline;
+}
+
+
+table input {
+    width: 100%;
+    min-width: 80px;
 }
 
 body {
@@ -80,4 +88,53 @@ input {
 input:focus {
     outline: none;
 
+}
+
+.correct{
+    color: whitesmoke;
+    background-color: #005BAA;
+    width: 100px;
+}
+
+.saveBtn{
+    background-color: #005BAA;
+    color: whitesmoke;
+    font-size: small;
+    width: 100%; 
+    min-width: 90px;
+    text-align: center;
+}
+
+.deleteBtn{
+    background-color: red;
+    color: whitesmoke;
+    font-size: small;
+    width: 100%; /* было 10% */
+    min-width: 90px;
+    text-align: center;
+   
+}
+
+
+.saveBtn:hover {
+    background-color: #00417a;
+    color: whitesmoke;
+}
+
+.deleteBtn:hover {
+    background-color: darkred;
+    color: whitesmoke;
+}
+
+.actions {
+    display: flex;
+    gap: 8px;
+}
+
+.correct{
+    color: whitesmoke;
+    background-color: #005BAA;
+    width: 50%;
+    text-align: center;
+    font-size: medium;
 }

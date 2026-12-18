@@ -14,6 +14,16 @@ const postEcv = async (data) => {
     return response.data;
 }
 
+const putEcv = async (id, data) => {
+    const response = await api.put(`/ecv/${id}`, data);
+    return response.data;
+}
+
+const deleteEcv = async (id) => {
+    const response = await api.delete(`/ecv/${id}`);
+    return response.data;
+}
+
 const getClients = async () => {
     const response = await api.get('/clients');
     return response.data;
@@ -21,6 +31,15 @@ const getClients = async () => {
 
 const postClients = async (data) => {
     const response = await api.post('/clients', data);
+    return response.data;
+}
+
+const putClient = async (id, data) => {
+    const response = await api.put(`/clients/${id}`, data);
+    return response.data;
+}
+const deleteClient = async (id) => {
+    const response = await api.delete(`/clients/${id}`);
     return response.data;
 }
 
@@ -56,4 +75,4 @@ const checkLogin = async () => {
     }
 }
 
-export { getEcv, postEcv, login, checkLogin, getClients, postClients };
+export { getEcv, postEcv, putEcv, deleteEcv, login, checkLogin, getClients, postClients, deleteClient, putClient };
